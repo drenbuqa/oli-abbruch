@@ -60,7 +60,7 @@ export default function Leistungen() {
         </motion.div>
 
         {/* Cards grid — CSS animation triggered once by useInView on the container */}
-        <div ref={gridRef} className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div ref={gridRef} className="grid grid-cols-2 lg:grid-cols-4 gap-3 -mx-3 sm:mx-0">
           {services.map((service, i) => {
             const Icon = service.icon;
             return (
