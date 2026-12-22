@@ -8,7 +8,6 @@ import Image from "next/image";
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   const scrollTo = (id: string) => {
@@ -18,7 +17,7 @@ export default function Hero() {
   return (
     <section ref={ref} id="hero" className="relative h-screen min-h-[600px] overflow-hidden flex items-center">
       {/* Video / background */}
-      <motion.div style={{ y }} className="absolute inset-0 will-change-transform">
+      <div className="absolute inset-0">
         {/* Hero background image */}
         <Image
           src="/images/hero/PHOTO-2026-07-13-23-02-02-5.jpg"
@@ -41,7 +40,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/50 to-black/75" />
         {/* Red accent line */}
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-red to-transparent opacity-60" />
-      </motion.div>
+      </div>
 
       {/* Texture overlay */}
       <div
